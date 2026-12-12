@@ -10,7 +10,7 @@ module.exports = {
   name: 'menu',
   aliases: ['help', 'commands'],
   category: 'general',
-  description: 'Show all available commands',
+  description: 'Afficher toutes les commandes',
   usage: '.menu',
   
   async execute(sock, msg, args, extra) {
@@ -29,18 +29,18 @@ module.exports = {
       });
       
       const ownerNames = Array.isArray(config.ownerName) ? config.ownerName : [config.ownerName];
-      const displayOwner = ownerNames[0] || config.ownerName || 'Bot Owner';
+      const displayOwner = ownerNames[0] || config.ownerName || 'Propriétaire du bot';
       
       let menuText = `╭━━『 *${config.botName}* 』━━╮\n\n`;
-      menuText += `👋 Hello @${extra.sender.split('@')[0]}!\n\n`;
-      menuText += `⚡ Prefix: ${config.prefix}\n`;
-      menuText += `📦 Total Commands: ${commands.size}\n`;
-      menuText += `👑 Owner: ${displayOwner}\n\n`;
+      menuText += `👋 Bonjour @${extra.sender.split('@')[0]} !\n\n`;
+      menuText += `⚡ Préfixe : ${config.prefix}\n`;
+      menuText += `📦 Nombre de commandes : ${commands.size}\n`;
+      menuText += `👑 Propriétaire : ${displayOwner}\n\n`;
       
       // General Commands
       if (categories.general) {
         menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-        menuText += `┃ 🧭 GENERAL COMMAND\n`;
+        menuText += `┃ 🧭 COMMANDES GÉNÉRALES\n`;
         menuText += `┗━━━━━━━━━━━━━━━━━\n`;
         categories.general.forEach(cmd => {
           menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -51,7 +51,7 @@ module.exports = {
       // AI Commands
       if (categories.ai) {
         menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-        menuText += `┃ 🤖 AI COMMAND\n`;
+        menuText += `┃ 🤖 COMMANDES IA\n`;
         menuText += `┗━━━━━━━━━━━━━━━━━\n`;
         categories.ai.forEach(cmd => {
           menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -62,7 +62,7 @@ module.exports = {
       // Group Commands
       if (categories.group) {
         menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-        menuText += `┃ 🔵 GROUP COMMAND\n`;
+        menuText += `┃ 🔵 COMMANDES DE GROUPE\n`;
         menuText += `┗━━━━━━━━━━━━━━━━━\n`;
         categories.group.forEach(cmd => {
           menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -73,7 +73,7 @@ module.exports = {
       // Admin Commands
       if (categories.admin) {
         menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-        menuText += `┃ 🛡️ ADMIN COMMAND\n`;
+        menuText += `┃ 🛡️ COMMANDES ADMIN\n`;
         menuText += `┗━━━━━━━━━━━━━━━━━\n`;
         categories.admin.forEach(cmd => {
           menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -84,7 +84,7 @@ module.exports = {
       // Owner Commands
       if (categories.owner) {
         menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-        menuText += `┃ 👑 OWNER COMMAND\n`;
+        menuText += `┃ 👑 COMMANDES PROPRIÉTAIRE\n`;
         menuText += `┗━━━━━━━━━━━━━━━━━\n`;
         categories.owner.forEach(cmd => {
           menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -95,7 +95,7 @@ module.exports = {
       // Media Commands
       if (categories.media) {
         menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-        menuText += `┃ 🎞️ MEDIA COMMAND\n`;
+        menuText += `┃ 🎞️ COMMANDES MÉDIA\n`;
         menuText += `┗━━━━━━━━━━━━━━━━━\n`;
         categories.media.forEach(cmd => {
           menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -111,7 +111,7 @@ module.exports = {
         const funCmds = categories.fun.filter((cmd) => !FUN_HIDE.has(cmd.name));
         if (funCmds.length) {
           menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-          menuText += `┃ 🎭 FUN COMMAND\n`;
+          menuText += `┃ 🎭 COMMANDES AMUSANTES\n`;
           menuText += `┗━━━━━━━━━━━━━━━━━\n`;
           funCmds.forEach(cmd => {
             menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -151,7 +151,7 @@ module.exports = {
       }
       if (gameLines.length) {
         menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-        menuText += `┃ 🎮 GAMES COMMAND\n`;
+        menuText += `┃ 🎮 COMMANDES DE JEUX\n`;
         menuText += `┗━━━━━━━━━━━━━━━━━\n`;
         gameLines.forEach((name) => {
           menuText += `│ ➜ ${config.prefix}${name}\n`;
@@ -166,7 +166,7 @@ module.exports = {
         );
         if (economyCmds.length) {
           menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-          menuText += `┃ 💰 ECONOMY COMMAND\n`;
+          menuText += `┃ 💰 COMMANDES ÉCONOMIE\n`;
           menuText += `┗━━━━━━━━━━━━━━━━━\n`;
           economyCmds.forEach(cmd => {
             menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -178,7 +178,7 @@ module.exports = {
       // Utility Commands
       if (categories.utility) {
         menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-        menuText += `┃ 🔧 UTILITY COMMAND\n`;
+        menuText += `┃ 🔧 COMMANDES UTILES\n`;
         menuText += `┗━━━━━━━━━━━━━━━━━\n`;
         categories.utility.forEach(cmd => {
           menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -189,7 +189,7 @@ module.exports = {
        // Anime Commands
        if (categories.anime) {
         menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-        menuText += `┃ 👾 ANIME COMMAND\n`;
+        menuText += `┃ 👾 COMMANDES ANIME\n`;
         menuText += `┗━━━━━━━━━━━━━━━━━\n`;
         categories.anime.forEach(cmd => {
           menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -200,7 +200,7 @@ module.exports = {
        // Textmaker Commands
        if (categories.utility) {
         menuText += `┏━━━━━━━━━━━━━━━━━\n`;
-        menuText += `┃ 🖋️ TEXTMAKER COMMAND\n`;
+        menuText += `┃ 🖋️ COMMANDES TEXTE EN IMAGE\n`;
         menuText += `┗━━━━━━━━━━━━━━━━━\n`;
         categories.textmaker.forEach(cmd => {
           menuText += `│ ➜ ${config.prefix}${cmd.name}\n`;
@@ -209,8 +209,8 @@ module.exports = {
       }
       
       menuText += `╰━━━━━━━━━━━━━━━━━\n\n`;
-      menuText += `💡 Type ${config.prefix}help <command> for more info\n`;
-      menuText += `🌟 Bot Version: 2.0.0\n`;
+      menuText += `💡 Écris ${config.prefix}menu pour revoir cette liste\n`;
+      menuText += `🌟 Version du bot : 2.0.0\n`;
       
       // Send menu with image
       const fs = require('fs');
@@ -218,21 +218,12 @@ module.exports = {
       const imagePath = path.join(__dirname, '../../utils/bot_image.jpg');
       
       if (fs.existsSync(imagePath)) {
-        // Send image with newsletter forwarding context
+        // Envoie l'image avec le menu (sans lien de chaîne)
         const imageBuffer = fs.readFileSync(imagePath);
         await sock.sendMessage(extra.from, {
           image: imageBuffer,
           caption: menuText,
-          mentions: [extra.sender],
-          contextInfo: {
-            forwardingScore: 1,
-            isForwarded: true,
-            forwardedNewsletterMessageInfo: {
-              newsletterJid: config.newsletterJid || '120363161513685998@newsletter',
-              newsletterName: config.botName,
-              serverMessageId: -1
-            }
-          }
+          mentions: [extra.sender]
         }, { quoted: msg });
       } else {
         await sock.sendMessage(extra.from, {
@@ -242,7 +233,8 @@ module.exports = {
       }
       
     } catch (error) {
-      await extra.reply(`❌ Error: ${error.message}`);
+      await extra.reply(`❌ Erreur : ${error.message}`);
     }
   }
 };
+
